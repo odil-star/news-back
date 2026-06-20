@@ -65,7 +65,6 @@ _db_url = os.environ.get('DATABASE_URL', '').strip()
 if not _db_url:
     _db_url = f'sqlite:///{BASE_DIR}/db.sqlite3'
 
-print(f'[DEBUG] DATABASE_URL = {_db_url}')  # временно для проверки
 
 DATABASES = {
     'default': dj_database_url.parse(
@@ -142,7 +141,7 @@ REST_FRAMEWORK = {
 if not DEBUG:
     # Render terminates TLS at the load balancer and forwards X-Forwarded-Proto
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    SECURE_SSL_REDIRECT = True
+    SECURE_SSL_REDIRECT = False
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = 31536000
