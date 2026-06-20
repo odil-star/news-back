@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/pip install *)",
+      "Bash(venv/Scripts/python manage.py makemigrations news_app)",
+      "Bash(venv/Scripts/python manage.py migrate)",
+      "Bash(venv/Scripts/python manage.py check)",
+      "PowerShell(cd \"d:\\\\Test\\\\Новости\"; $env:DJANGO_SETTINGS_MODULE=\"news_project.settings\"; .\\\\venv\\\\Scripts\\\\python.exe -c \"import django; django.setup\\(\\); print\\('Django OK'\\)\" 2>&1)",
+      "PowerShell(cd \"d:\\\\Test\\\\Новости\"; $env:DJANGO_SETTINGS_MODULE=\"news_project.settings\"; .\\\\venv\\\\Scripts\\\\python.exe manage.py check 2>&1)",
+      "PowerShell(cd \"d:\\\\Test\\\\Новости\"; $env:DJANGO_SETTINGS_MODULE=\"news_project.settings\"; .\\\\venv\\\\Scripts\\\\python.exe manage.py showmigrations news_app 2>&1)",
+      "PowerShell(cd \"d:\\\\Test\\\\Новости\"; $env:DJANGO_SETTINGS_MODULE=\"news_project.settings\"; Start-Process -NoNewWindow -FilePath \".\\\\venv\\\\Scripts\\\\python.exe\" -ArgumentList \"manage.py runserver 8000\" -RedirectStandardOutput \"server.log\" -RedirectStandardError \"server_err.log\"; Start-Sleep -Seconds 3; Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/news/\" -UseBasicParsing | Select-Object StatusCode, Content)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/categories/\" -UseBasicParsing)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://127.0.0.1:8000/api/news/1/\" -UseBasicParsing)",
+      "PowerShell(cd \"d:\\\\Test\\\\Новости\"; $env:DJANGO_SETTINGS_MODULE=\"news_project.settings\"; .\\\\venv\\\\Scripts\\\\python.exe manage.py check --deploy 2>&1 | Select-String -Pattern \"CORS|cors|permission|WARN|ERROR|CRITICAL\" | head -30)"
+    ]
+  }
+}
